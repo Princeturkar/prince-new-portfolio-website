@@ -647,7 +647,9 @@ const initEmailJS = () => {
   const form = document.getElementById('contact-form')
   if (!form) return
 
-  const PK = "17PoGruPLnUsfbXKW"; const SID = "service_c21sb9j"; const TID = "template_87utzda"
+  const PK = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "17PoGruPLnUsfbXKW"
+  const SID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_c21sb9j"
+  const TID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_87utzda"
 
   form.addEventListener('submit', (e) => {
     e.preventDefault(); const btn = form.querySelector('button'); const orig = btn.innerHTML
